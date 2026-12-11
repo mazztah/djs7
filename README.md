@@ -96,3 +96,11 @@ npm run dev            # Frontend :5173, /api wird an :5000 weitergereicht
 python app.py          # Backend :5000 (zweites Terminal)
 ```
 Hinweis: Deezer/iTunes liefern nur 30-Sekunden-Previews; Archive/FMA = CC/Public Domain, Lizenz je Track prüfen.
+
+## Party Chaos – Erweiterungen (public/party-chaos.html)
+- Melodie-Studio: 16 Instrumente, 2–5 Oktaven (bis 61 Tasten), Glissando per gedrückter Maus / Finger über die Tasten
+- Sound-Boards verdoppelt (Sirenen 48, Bass 56, Tiefbass 40, Beats 48, Melodien 48, FX 64, Voice 56, Spaß 56), Pro DJ Top 20
+- Neuer Regler „Handy-Bass Obertöne“: macht sehr tiefen Bass auch auf Handy-Lautsprechern hörbar
+- Drum Machine: 16 Spuren; Zufalls-Steuerung (mehr Bass / nur Tiefbass) für 🎲 ZUFALL und 🔀 ZUFALLS-MIX
+- Klangschalen: 8 animierte Schalen, Anschlagen/Reiben, 9 Regler, 5 Presets, Aufnehmen/Abspielen/Speichern + 6 vorgespeicherte Melodien
+- Neu: Sektion „Rollender Polter-Bass“ (20 Sounds), Halten eines Bass-/Beat-/Melodie-Buttons für 2 s übernimmt den laufenden Bass/Beat/Melodie (nochmal 2 s halten = zurück), ⚙ Einstellungen pro Sound-Bereich (Tonhöhe, Länge, Lautstärke, Drive), Subsonic-Filter (20 Hz) auf dem Bass-Bus
