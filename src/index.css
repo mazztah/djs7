@@ -131,3 +131,22 @@ html[data-device="handy"] *,html[data-device="tv"] *{scroll-behavior:auto!import
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
 }
+
+/* ===== Instrumenten-Navigation: immer sichtbar, Icon + Name, aktiv dick markiert ===== */
+html [data-inst-nav] [role="tab"],
+html [data-inst-nav] > div > button{
+  flex-direction:column!important;gap:3px!important;min-height:66px!important;
+  padding:.5rem .15rem!important;font-size:11px!important;line-height:1.12;
+  text-align:center;overflow-wrap:anywhere;border-radius:14px!important;
+}
+html [data-inst-nav] svg{display:block!important;width:24px!important;height:24px!important;flex-shrink:0;}
+html [data-inst-nav] [role="tab"][aria-selected="true"]{
+  outline:4px solid #fff!important;outline-offset:2px;
+  box-shadow:0 0 0 8px rgba(255,176,32,.4),0 0 28px rgba(255,176,32,.6)!important;
+  font-weight:900!important;
+}
+@media (min-width:640px){
+  html [data-inst-nav] [role="tab"],
+  html [data-inst-nav] > div > button{font-size:14px!important;min-height:76px!important;}
+  html [data-inst-nav] svg{width:30px!important;height:30px!important;}
+}

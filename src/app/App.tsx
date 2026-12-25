@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Square, Circle, Repeat, Trash2, Download, HelpCircle, X, Volume2, Music, Drum, Piano, Save, FolderOpen, Star, Check, RotateCcw, Gauge, Disc3, ListMusic, Sparkles, ChevronLeft, ChevronRight, Zap, SlidersHorizontal, Music4, AudioLines, Target, Waves, Wind, BookOpen, Leaf, Timer, Hand } from 'lucide-react';
+import { Play, Square, Circle, Repeat, Trash2, Download, HelpCircle, X, Volume2, Music, Drum, Piano, Save, FolderOpen, Star, Check, RotateCcw, Gauge, Disc3, ListMusic, Sparkles, ChevronLeft, ChevronRight, Zap, SlidersHorizontal, Music4, AudioLines, Target, Waves, Wind, BookOpen, Leaf, Timer, Hand, FolderGit2 } from 'lucide-react';
 import { audioFixResume } from '../audio/audio-engine';
 import { Voice, noiseBuffer, playDrumSound, playKitSound, startTone } from '../audio/synthesis';
 import { GithubRepoPanel } from '../components/GithubRepo';
@@ -47,7 +47,7 @@ const KIT_LAYOUT: { piece: PieceId; left: number; top: number; w: number; h: num
 ];
 
 export default function App() {
-  const [view, setView] = useState<'piano' | 'drums' | 'violin' | 'sax' | 'blech' | 'tongue' | 'guitar' | 'bass' | 'tubes' | 'trumpet' | 'flute' | 'harp' | 'xylo'>('trumpet');
+  const [view, setView] = useState<'piano' | 'drums' | 'violin' | 'sax' | 'blech' | 'tongue' | 'guitar' | 'bass' | 'tubes' | 'trumpet' | 'flute' | 'harp' | 'xylo'>('piano');
   const [harpHead, setHarpHead] = useState({ title: 'Harfen-Freemode', sub: 'Goldene Harfe · C-Saiten rot, F-Saiten blau – zupfen oder Glissando ziehen, Notenblatt füllt sich live.' });
   const [harpClearNonce, setHarpClearNonce] = useState(0);
   const [xyloHead, setXyloHead] = useState({ title: 'Xylophon-Freemode', sub: 'Xylophon Holz · XXL-Stäbe – schlagen, Notenblatt füllt sich live.' });
@@ -7488,11 +7488,12 @@ export default function App() {
       <div className="max-w-[1440px] mx-auto px-3 sm:px-5 pb-10">
 
         {/* ===== Modus-Umschalter ===== */}
-        <div data-safe-area-sticky-top className="sticky top-[var(--safe-area-inset-top)] z-40 pt-2 pb-1 bg-[var(--bg)]/95 backdrop-blur" role="tablist" aria-label="Instrument wählen">
-          <p className="text-center font-black text-sm sm:text-lg text-[var(--amber)] pb-1.5" role="status">
-            {view === 'trumpet' ? '🎺 TROMPETE ist jetzt aktiv - 13 Instrumente' : '13 Instrumente – TROMPETE ist der Start-Modus'}
+        <nav data-safe-area-sticky-top data-inst-nav className="sticky top-[var(--safe-area-inset-top)] z-40 pt-2 pb-2 bg-[var(--bg)]/97 backdrop-blur rounded-b-2xl" aria-label="Instrument wählen">
+          <h2 className="text-center font-black text-2xl sm:text-4xl text-[var(--amber)] pb-1 tracking-tight">Instrument wählen</h2>
+          <p className="text-center font-bold text-xs sm:text-base text-[var(--ink)] pb-2" role="status">
+            Aktiv: {({ piano: '🎹 Klavier', drums: '🥁 Schlagzeug', violin: '🎻 Geige', sax: '🎷 Saxophon', blech: '🪘 Blechtrommel', tongue: '🌿 Tongue Drum', guitar: '🎸 E-Gitarre', bass: '🎸 E-Bass', tubes: '🟢 Plastikrohre', trumpet: '🎺 Trompete', flute: '🪈 Querflöte', harp: '🎵 Harfe', xylo: '🔨 Xylophon' } as Record<string, string>)[view] ?? ''}
           </p>
-          <div className="grid grid-cols-4 sm:grid-cols-7 rounded-2xl border border-[var(--line)] bg-black/50 p-1.5 gap-1 sm:gap-1.5 w-full">
+          <div role="tablist" aria-label="Instrument wählen" className="grid grid-cols-4 sm:grid-cols-7 rounded-2xl border-2 border-[var(--amber)]/70 bg-black/70 p-2 gap-1.5 sm:gap-2 w-full shadow-[0_10px_30px_rgba(0,0,0,.6)]">
             <button role="tab" aria-selected={view === 'piano'}
               onClick={() => { setView('piano'); stopGroove(); setGrooveState('idle'); stopAllViolin(); setVPlayState('idle'); stopAllSax(); setSaxPlayState('idle'); setSaxBacking('aus'); stopBlech(); setBlechPlayState('idle'); setBlechBacking('aus'); }}
               className={`min-w-0 inline-flex items-center justify-center gap-1 sm:gap-2 px-0.5 sm:px-5 py-3 rounded-xl font-bold sm:tracking-[0.1em] text-[9px] sm:text-base transition active:scale-95 ${view === 'piano'
@@ -7585,7 +7586,7 @@ export default function App() {
               <span className="absolute -top-1.5 -right-1.5 mono text-[9px] font-black bg-[var(--amber)] text-black rounded-full px-1.5 py-0.5 leading-none">NEU</span>
             </button>
           </div>
-        </div>
+        </nav>
 
         {/* ===== Kopf / LCD / Regler ===== */}
         <header className="pt-3 pb-3 flex flex-wrap items-end gap-x-5 gap-y-3">
