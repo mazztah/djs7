@@ -1,0 +1,4 @@
+GitHub-Repo-Panel mazztah/djs7:
+legacy/App.monolith.tsx.txt
+src/app/App.tsx
+src/components/GithubRepo.tsx
